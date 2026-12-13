@@ -1,0 +1,6 @@
+{
+  "name": "VazhikavalAI",
+  "description": "AI-Based Safe Route & Navigation System for Chennai with real OpenStreetMap routing, Nominatim geocoding, and dynamic safety risk scoring.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

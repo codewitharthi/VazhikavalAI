@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VazhikavalAI | Navigate Smarter. Travel Safer.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#home"><span class="brand-mark">⌖</span><span>Vazhikaval<span class="brand-ai">AI</span></span></a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a><a href="#planner">Route Planner</a><a href="#insights">Safety Insights</a><a href="#about">About</a>
+    </div>
+    <a class="nav-cta" href="#planner">Plan a Route <span>↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </nav>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INTELLIGENT ROUTE SAFETY</div>
+        <h1>Navigate smarter.<br><span>Travel safer.</span></h1>
+        <p>More than directions. Understand your journey with safety-aware route insights, helpful context, and clear comparisons.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#planner">Explore Safe Routes <span>→</span></a><a class="text-btn" href="#how">How it works <span>↓</span></a></div>
+        <div class="hero-stats"><div><strong>01</strong><span>Enter your journey</span></div><div><strong>02</strong><span>Compare route insights</span></div><div><strong>03</strong><span>Choose with awareness</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="map-card"><div class="map-top"><span class="map-label"><span class="live-dot"></span> MAP PREVIEW</span><span class="map-chip">Route intelligence</span></div><div id="heroMap"></div>
+          <div class="floating-score"><div class="score-ring"><span>82</span></div><div><b>Safety overview</b><small>Sample preview score</small><span class="safe-tag">● Moderate</span></div></div>
+          <div class="map-caption"><span>⌖</span> A journey designed with awareness</div></div>
+      </div>
+    </section>
+
+    <section class="section planner-section" id="planner">
+      <div class="section-heading"><div class="eyebrow">YOUR JOURNEY</div><h2>Plan your <span>route</span></h2><p>Enter two locations to explore route information and safety insights.</p></div>
+      <div class="planner-grid">
+        <div class="planner-panel">
+          <div class="panel-title"><span class="panel-icon">⌖</span><div><h3>Route planner</h3><p>Where are you heading?</p></div></div>
+          <form id="routeForm">
+            <label for="source">Starting point</label><div class="input-wrap"><span>○</span><input id="source" placeholder="Enter starting location" required></div>
+            <button type="button" class="swap-btn" id="swapBtn" title="Swap locations">↕</button>
+            <label for="destination">Destination</label><div class="input-wrap"><span>◎</span><input id="destination" placeholder="Enter destination" required></div>
+            <label for="travelMode">Travel mode</label><select id="travelMode"><option value="driving">Driving</option><option value="walking">Walking</option><option value="cycling">Cycling</option></select>
+            <button class="primary-btn full" type="submit" id="routeBtn">Analyze Route <span>→</span></button>
+            <button class="location-btn" type="button" id="locationBtn">◎ Use my current location</button>
+            <p class="form-note">Route lookup uses OpenStreetMap routing. Safety data availability may vary.</p>
+          </form>
+        </div>
+        <div class="map-panel"><div class="map-toolbar"><span><i class="live-dot"></i> Interactive map</span><button id="resetMap">Reset view</button></div><div id="routeMap"></div><div class="map-legend"><span><i class="legend-dot blue"></i> Journey</span><span><i class="legend-dot green"></i> Safer route (if available)</span></div></div>
+      </div>
+      <div class="results" id="results" hidden>
+        <div class="result-head"><div><div class="eyebrow">ANALYSIS RESULTS</div><h2>Your route overview</h2></div><span class="demo-badge" id="dataBadge">Route information</span></div>
+        <div class="result-grid">
+          <div class="result-card"><small>Distance</small><strong id="distance">—</strong><span>Route length</span></div>
+          <div class="result-card"><small>Estimated time</small><strong id="duration">—</strong><span>Approximate travel time</span></div>
+          <div class="result-card score-card"><small>Safety score</small><strong id="safetyScore">—</strong><span id="safetyLevel">Awaiting analysis</span></div>
+        </div>
+        <div class="analysis-card"><div class="analysis-head"><div><h3>Safety factor analysis</h3><p>Understand what contributes to the route assessment.</p></div><span class="shield">◇</span></div><div class="factors" id="factors"><div class="factor"><span>Road quality</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div><div class="factor"><span>Traffic</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div><div class="factor"><span>Lighting</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div><div class="factor"><span>Weather</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div></div><p class="disclaimer" id="disclaimer">Safety scores are indicative only and are not a guarantee of personal safety. Verify local conditions before travelling.</p></div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="insights">
+      <div class="section-heading"><div class="eyebrow">SAFETY INSIGHTS</div><h2>Every route tells a <span>story</span></h2><p>Look beyond distance and travel time with understandable route context.</p></div>
+      <div class="feature-grid"><article class="feature-card"><div class="feature-icon blue-bg">⌁</div><h3>Route comparison</h3><p>Compare journey options by distance, estimated time, and available safety information.</p></article><article class="feature-card"><div class="feature-icon purple-bg">◈</div><h3>Safety score</h3><p>Review a clear score and classification when safety assessment data is available.</p></article><article class="feature-card"><div class="feature-icon cyan-bg">⌖</div><h3>Map intelligence</h3><p>Visualize your route on an interactive map and explore the places along your journey.</p></article></div>
+    </section>
+    <section class="section how-section" id="how"><div class="section-heading"><div class="eyebrow">HOW IT WORKS</div><h2>Simple steps. <span>Better awareness.</span></h2></div><div class="steps"><div class="step"><b>01</b><h3>Enter locations</h3><p>Choose your starting point and destination.</p></div><div class="step"><b>02</b><h3>Explore route</h3><p>View the journey and route details on the map.</p></div><div class="step"><b>03</b><h3>Review insights</h3><p>Understand available safety factors and limitations.</p></div><div class="step"><b>04</b><h3>Decide confidently</h3><p>Use route information to make an informed choice.</p></div></div></section>
+    <section class="about section" id="about"><div class="about-box"><div><div class="eyebrow">OUR PURPOSE</div><h2>Technology with<br><span>travel awareness.</span></h2></div><p>VazhikavalAI is a safe-route intelligence concept that aims to make travel planning more safety-aware. It brings route information and explainable safety insights into one simple interface.</p><a href="#planner" class="primary-btn">Try the route planner →</a></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">⌖</span><span>Vazhikaval<span class="brand-ai">AI</span></span></a><p>Navigate smarter. Travel safer.</p><small>© 2026 VazhikavalAI · Safety insights are informational and not a guarantee.</small></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
